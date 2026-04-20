@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0f0f0e;
+  --surface: #1a1a18;
+  --surface-2: #232320;
+  --border: #2a2a26;
+  --foreground: #f5f3ee;
+  --muted: #8a8780;
+
+  --nu: #8a05be;
+  --nu-soft: #b04ad8;
+  --bancoppel: #003da5;
+  --bitso: #0abab5;
+  --efectivo: #f5c518;
+  --cetes: #006847;
+
+  --positive: #38d39f;
+  --negative: #ff5b6a;
+  --warning: #f5a623;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+
+  --color-nu: var(--nu);
+  --color-nu-soft: var(--nu-soft);
+  --color-bancoppel: var(--bancoppel);
+  --color-bitso: var(--bitso);
+  --color-efectivo: var(--efectivo);
+  --color-cetes: var(--cetes);
+
+  --color-positive: var(--positive);
+  --color-negative: var(--negative);
+  --color-warning: var(--warning);
+
+  --font-display: var(--font-syne);
+  --font-mono: var(--font-dm-mono);
+  --font-sans: var(--font-syne);
+}
+
+html, body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-syne), system-ui, -apple-system, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+
+body {
+  font-feature-settings: "ss01", "cv01";
+}
+
+.font-num {
+  font-family: var(--font-dm-mono), ui-monospace, SFMono-Regular, monospace;
+  font-feature-settings: "tnum";
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+@supports (padding: max(0px)) {
+  .safe-top { padding-top: max(env(safe-area-inset-top), 0.75rem); }
+  .safe-bottom { padding-bottom: max(env(safe-area-inset-bottom), 0.75rem); }
+}
